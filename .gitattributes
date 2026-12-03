@@ -1,0 +1,2 @@
+# Treat PDFs as binary so Windows line-ending conversion (core.autocrlf) never corrupts them
+*.pdf binary
