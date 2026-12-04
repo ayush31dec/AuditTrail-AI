@@ -1,0 +1,16 @@
+{
+  "_comment": "Minimum scores for the CI quality gate (0-1). Start conservative, then raise them once you have a few baseline runs in evals/results/.",
+  "retrieval": {
+    "hit_rate@5": 0.85,
+    "recall@5": 0.80,
+    "evidence_recall@5": 0.60,
+    "mrr": 0.60
+  },
+  "answer": {
+    "keyword_recall": 0.60,
+    "faithfulness": 0.85,
+    "answer_relevance": 0.75,
+    "correctness": 0.70,
+    "refusal_accuracy": 0.66
+  }
+}

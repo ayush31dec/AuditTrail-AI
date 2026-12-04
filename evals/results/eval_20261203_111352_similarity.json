@@ -1,0 +1,2481 @@
+{
+  "timestamp": "2026-12-03T11:13:52+00:00",
+  "config": {
+    "dataset": "golden_dataset.jsonl",
+    "retriever": "similarity",
+    "k": 5,
+    "limit": 0,
+    "llm_model": "gemini-3.8-flash",
+    "judge_model": "gemini-3.8-flash",
+    "embedding_model": "gemini-embedding-001"
+  },
+  "thresholds": {
+    "retrieval": {
+      "hit_rate@5": 0.85,
+      "recall@5": 0.8,
+      "evidence_recall@5": 0.6,
+      "mrr": 0.6
+    },
+    "answer": {
+      "keyword_recall": 0.6,
+      "faithfulness": 0.85,
+      "answer_relevance": 0.75,
+      "correctness": 0.7,
+      "refusal_accuracy": 0.66
+    }
+  },
+  "summary": {
+    "questions": 46,
+    "answerable": 43,
+    "errors": 0,
+    "retrieval": {
+      "hit_rate@1": 0.9767,
+      "recall@1": 0.9419,
+      "evidence_recall@1": 0.5581,
+      "hit_rate@3": 0.9767,
+      "recall@3": 0.9651,
+      "evidence_recall@3": 0.8488,
+      "hit_rate@5": 0.9767,
+      "recall@5": 0.9767,
+      "evidence_recall@5": 0.907,
+      "mrr": 0.9767
+    },
+    "answer": {
+      "keyword_recall": 0.8488,
+      "faithfulness": 0.9928,
+      "answer_relevance": 0.9293,
+      "correctness": 0.875,
+      "refusal_accuracy": 1.0,
+      "false_refusal_rate": 0.1163
+    },
+    "by_category": {
+      "factual": {
+        "count": 16,
+        "correctness": 0.8125
+      },
+      "numeric": {
+        "count": 24,
+        "correctness": 0.8854
+      },
+      "multi_hop": {
+        "count": 3,
+        "correctness": 1.0
+      },
+      "unanswerable": {
+        "count": 3,
+        "correctness": 1.0
+      }
+    },
+    "latency_seconds_avg": 5.4809
+  },
+  "gate": {
+    "passed": true,
+    "failures": [],
+    "skipped": []
+  },
+  "results": [
+    {
+      "id": "q001",
+      "question": "What are the payment terms in the Voltane Drive Systems supply agreement?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "Net-45 days from receipt of a correct invoice, with a 1.5 percent early payment discount if paid within 10 days.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 7.64,
+      "answer": "Based on the agreement, the payment terms are:\n\n* **Standard Terms:** Net-45 days from receipt of a correct invoice.\n* **Early Payment Discount:** A 1.5% discount applies if paid within 10 days of invoice receipt.\n* **Payment Conditions:** Invoices are only paid following a successful three-way match (Purchase Order, goods receipt, and invoice). Price discrepancies exceeding 2% or EUR 500 per invoice line (whichever is lower) will block payment until resolved. Invoices must also quote the Purchase Order number and agreement number (MSA-2024-0117).",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and completely provides the payment terms and conditions as detailed in the retrieved context and reference answer.",
+        "claims": [
+          {
+            "claim": "Payment terms are Net-45 days from receipt of a correct invoice.",
+            "supported": true
+          },
+          {
+            "claim": "An early payment discount of 1.5 percent applies if paid within 10 days of invoice receipt.",
+            "supported": true
+          },
+          {
+            "claim": "Invoices are only paid following a successful three-way match between Purchase Order, goods receipt, and invoice.",
+            "supported": true
+          },
+          {
+            "claim": "Price differences above 2 percent or EUR 500 per invoice line, whichever is lower, block the invoice for payment until resolved.",
+            "supported": true
+          },
+          {
+            "claim": "Invoices must quote the Purchase Order number and agreement number MSA-2024-0117.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q002",
+      "question": "How much liquidated damages does Voltane pay for late delivery, and what is the cap?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "0.5 percent of the value of the late order for each full week of delay, capped at 10 percent of the late order value.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 11.23,
+      "answer": "Voltane pays liquidated damages of **0.5 percent of the value of the late order for each full week of delay**, capped at **10 percent of the value of the late order**.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer fully and accurately provides the rate of liquidated damages and the maximum cap matching the context and reference answer.",
+        "claims": [
+          {
+            "claim": "Voltane pays liquidated damages of 0.5 percent of the value of the late order for each full week of delay.",
+            "supported": true
+          },
+          {
+            "claim": "Liquidated damages are capped at 10 percent of the value of the late order.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q003",
+      "question": "What Incoterm applies to deliveries under agreement MSA-2024-0117?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "DAP Hamburg (Incoterms 2020), unless a purchase order names another Aldermoor plant.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 0.0
+      },
+      "latency_seconds": 6.35,
+      "answer": "Based on the provided context, the specific Incoterm is not mentioned; the agreement only states that prices are \"delivered prices under the agreed Incoterm.\"",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5,
+        "correctness": 0.25,
+        "reasoning": "The retrieved context lacked the specific Incoterm so the system correctly stated it was not mentioned, but compared to the reference answer it misses the key fact of DAP Hamburg.",
+        "claims": [
+          {
+            "claim": "The agreement states that prices are delivered prices under the agreed Incoterm.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q004",
+      "question": "What is the maximum annual price increase allowed in the Voltane agreement?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "Annual price increases are capped at 3.5 percent, linked to the Price Index.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 8.4,
+      "answer": "Under the price adjustment clause (Section 4), any annual price increase is capped at **3.5 percent**. \n\n*(Note: The agreement also mentions that the Supplier may increase unit prices by up to **4 percent** for the following Contract Year if certain volume commitments are not met).*",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 0.6667,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The response accurately identifies the 3.5 percent cap on annual price increases matching the reference answer, with minor additional context from the agreement.",
+        "claims": [
+          {
+            "claim": "Under the price adjustment clause (Section 4), any annual price increase is capped at 3.5 percent.",
+            "supported": true
+          },
+          {
+            "claim": "The agreement mentions that the Supplier may increase unit prices by up to 4 percent for the following Contract Year.",
+            "supported": true
+          },
+          {
+            "claim": "The 4 percent increase occurs if certain volume commitments are not met.",
+            "supported": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "q005",
+      "question": "What is the standard lead time for Voltane components and what does expedited delivery cost?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "Standard lead time is 8 weeks; expedited delivery takes 3 weeks with a surcharge of up to 12 percent of the order value.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.11,
+      "answer": "Based on the agreement:\n\n* **Standard lead time:** 8 weeks from Purchase Order confirmation.\n* **Expedited delivery cost:** A surcharge of 12% of the order value (which reduces the lead time to 3 weeks).",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and completely answers the prompt using facts directly supported by the context.",
+        "claims": [
+          {
+            "claim": "The standard lead time is 8 weeks from Purchase Order confirmation.",
+            "supported": true
+          },
+          {
+            "claim": "Expedited delivery incurs a surcharge of 12 percent of the order value.",
+            "supported": true
+          },
+          {
+            "claim": "Expedited delivery reduces the lead time to 3 weeks.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q006",
+      "question": "How many servo motors must Aldermoor buy each year under the Voltane agreement?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "A minimum of 4,000 servo motors per Contract Year; buying under 85 percent of that lets Voltane raise prices by up to 4 percent next year.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.39,
+      "answer": "Based on the provided context, the agreement does not specify a required number of servo motors Aldermoor must buy each year (it only mentions an estimated annual contract value of EUR 6.8 million). Therefore, the exact quantity is not stated.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5,
+        "correctness": 0.0,
+        "reasoning": "The system answer states that the required quantity is not specified, directly missing and contradicting the reference answer which specifies a minimum of 4,000 servo motors per Contract Year.",
+        "claims": [
+          {
+            "claim": "The agreement mentions an estimated annual contract value of EUR 6.8 million.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q007",
+      "question": "Which law governs the Voltane supply agreement and how are disputes resolved?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "German law (excluding the CISG); disputes go to DIS arbitration seated in Hamburg, in English.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.55,
+      "answer": "The agreement is governed by the laws of the **Federal Republic of Germany** (excluding the UN Convention on Contracts for the International Sale of Goods, CISG). \n\nDisputes are resolved through final arbitration under the rules of the **German Arbitration Institute (DIS)**, seated in **Hamburg**, and conducted in the **English language**.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer completely and accurately reflects all details regarding the governing law and dispute resolution clause provided in the text and reference answer.",
+        "claims": [
+          {
+            "claim": "The Voltane supply agreement is governed by the laws of the Federal Republic of Germany.",
+            "supported": true
+          },
+          {
+            "claim": "The agreement excludes the UN Convention on Contracts for the International Sale of Goods (CISG).",
+            "supported": true
+          },
+          {
+            "claim": "Disputes are resolved through final arbitration under the rules of the German Arbitration Institute (DIS).",
+            "supported": true
+          },
+          {
+            "claim": "The arbitration is seated in Hamburg.",
+            "supported": true
+          },
+          {
+            "claim": "The arbitration is conducted in the English language.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q008",
+      "question": "What defect rate triggers a corrective action plan from Voltane?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "A rolling defect rate above 500 PPM requires an 8D corrective action plan within 10 Business Days; the target is 150 PPM.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.33,
+      "answer": "A corrective action plan (8D report) is triggered if the rolling defect rate exceeds **500 PPM**.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately identifies that a rolling defect rate exceeding 500 PPM triggers a corrective action plan according to the retrieved contract.",
+        "claims": [
+          {
+            "claim": "A corrective action plan (8D report) is triggered if the rolling defect rate exceeds 500 PPM.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q009",
+      "question": "What volume rebate does Aldermoor get if annual purchases from Voltane are EUR 9 million?",
+      "category": "numeric",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "3.5 percent on the full amount, because purchases above EUR 8 million earn a 3.5 percent rebate.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.26,
+      "answer": "Aldermoor receives a volume rebate of **3.5 percent on the full amount** (which equals EUR 315,000) for annual purchases above EUR 8 million.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_procurement_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately identifies the 3.5% rebate on the full amount for EUR 9 million in purchases and correctly computes the total rebate.",
+        "claims": [
+          {
+            "claim": "Aldermoor receives a volume rebate of 3.5 percent on the full amount for annual purchases above EUR 8 million.",
+            "supported": true
+          },
+          {
+            "claim": "A 3.5 percent rebate on EUR 9 million equals EUR 315,000.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q010",
+      "question": "How long is the warranty on Voltane components?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "24 months from delivery.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.04,
+      "answer": "The warranty on Voltane components is **24 months from delivery**.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and directly identifies the 24-month warranty period from delivery, matching the context and reference answer perfectly.",
+        "claims": [
+          {
+            "claim": "The warranty on Voltane components is 24 months from delivery.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q011",
+      "question": "What is the unit price of the VDS-SM-107 servo motor?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "EUR 1,240.00 per unit (MOQ 10, lead time 8 weeks).",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.35,
+      "answer": "Based on the provided context, the unit price for the VDS-SM-107 servo motor is not available.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.25,
+        "correctness": 0.0,
+        "reasoning": "The retrieved context lacked the relevant entry so the system stated the price was unavailable, contradicting the reference answer.",
+        "claims": []
+      }
+    },
+    {
+      "id": "q012",
+      "question": "What overall rating did the 2024 procure-to-pay internal audit receive?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "Needs Improvement.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.78,
+      "answer": "The overall audit rating was **Needs Improvement**.",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and directly states the overall audit rating found in the context and reference answer.",
+        "claims": [
+          {
+            "claim": "The overall audit rating was Needs Improvement.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q013",
+      "question": "How many split purchase orders did internal audit find and what was their total value?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "37 cases of split purchase orders with a combined value of EUR 11.2 million, 29 of them at Wroclaw.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 3.61,
+      "answer": "Internal audit identified **37 cases** of split purchase orders, with a combined total value of **EUR 11.2 million**.",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and directly provides the exact number of cases and total value found in the audit report.",
+        "claims": [
+          {
+            "claim": "Internal audit identified 37 cases of split purchase orders.",
+            "supported": true
+          },
+          {
+            "claim": "The combined total value of the split purchase orders was EUR 11.2 million.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q014",
+      "question": "How much was paid in duplicate invoices and how much has been recovered?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "14 duplicate invoices worth EUR 486,300 were paid twice; EUR 312,000 was recovered, leaving EUR 174,300 outstanding.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 0.0
+      },
+      "latency_seconds": 18.17,
+      "answer": "Based on the provided audit log excerpts:\n\n* **Duplicate invoices listed:** 9 duplicate invoices totaling **452,342.68** (with statuses across Resolved, Open, and Recovered).\n* **Recovered duplicate invoices:** Only one duplicate invoice is marked as **Recovered** (Gdansk Marine Freight Sp. z o.o., EX-048) for **60,848.44**.\n\n*(Note: The provided context contains only partial excerpts of the audit log rather than the complete report, so full organization-wide totals cannot be definitively determined.)*",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 0.25,
+        "reasoning": "The system calculated totals solely based on incomplete excerpt tables in the context, resulting in values that differ significantly from the true totals in the reference answer.",
+        "claims": [
+          {
+            "claim": "The audit log excerpts list 9 duplicate invoices totaling 452,342.68 across Resolved, Open, and Recovered statuses.",
+            "supported": true
+          },
+          {
+            "claim": "Only one duplicate invoice is marked as Recovered in the excerpts, belonging to Gdansk Marine Freight Sp. z o.o. for 60,848.44.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q015",
+      "question": "What was the three-way match exception rate in the P2P audit and what is the target?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "6.8 percent of invoices against a target of 2 percent.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.62,
+      "answer": "The three-way match exception rate was **6.8%** (at the Group level), against a target of **2%**. \n\n*(By plant, the rates were 5.1% for Hamburg, 8.9% for Wroclaw, and 7.6% for Suzhou.)*",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The response accurately provides the exact exception rate and target from the context, as well as plant-level details.",
+        "claims": [
+          {
+            "claim": "The three-way match exception rate was 6.8% at the Group level.",
+            "supported": true
+          },
+          {
+            "claim": "The target three-way match exception rate is 2%.",
+            "supported": true
+          },
+          {
+            "claim": "The three-way match exception rate was 5.1% for Hamburg.",
+            "supported": true
+          },
+          {
+            "claim": "The three-way match exception rate was 8.9% for Wroclaw.",
+            "supported": true
+          },
+          {
+            "claim": "The three-way match exception rate was 7.6% for Suzhou.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q016",
+      "question": "At which plant were vendors onboarded without sanctions screening, and how many?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "At the Suzhou plant, 9 new vendors received purchase orders before sanctions screening was completed.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.01,
+      "answer": "At the **Suzhou plant**, **9** new vendors were onboarded (received purchase orders) without completed sanctions screening.",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately identifies the plant location and the exact number of vendors directly supported by the context and matching the reference answer.",
+        "claims": [
+          {
+            "claim": "At the Suzhou plant, 9 new vendors were onboarded (received purchase orders) without completed sanctions screening.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q017",
+      "question": "What share of indirect spend was maverick spend without a purchase order?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "18 percent of indirect spend, against a target of 10 percent.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.77,
+      "answer": "Maverick spend without a purchase order was **18 percent** of indirect spend overall (with plant-level rates of 15% in Hamburg, 21% in Wroclaw, and 22% in Suzhou), against a target of 10 percent.",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The answer provides the exact overall rate and target matching the reference answer, along with plant-level figures directly supported by the context.",
+        "claims": [
+          {
+            "claim": "Maverick spend without a purchase order was 18 percent of indirect spend overall.",
+            "supported": true
+          },
+          {
+            "claim": "The plant-level maverick spend rate was 15 percent in Hamburg.",
+            "supported": true
+          },
+          {
+            "claim": "The plant-level maverick spend rate was 21 percent in Wroclaw.",
+            "supported": true
+          },
+          {
+            "claim": "The plant-level maverick spend rate was 22 percent in Suzhou.",
+            "supported": true
+          },
+          {
+            "claim": "The target for maverick spend was 10 percent.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q018",
+      "question": "Who owns the fix for split purchase orders and what is the due date?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "The Chief Procurement Officer, due 31 March 2025.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "evidence@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "evidence@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "evidence@5": 0.0
+      },
+      "latency_seconds": 4.5,
+      "answer": "Based on the provided context, there is no information about who owns the fix for split purchase orders or what the due date is.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.25,
+        "correctness": 0.0,
+        "reasoning": "The system stated that the retrieved context does not contain the answer, missing the owner and due date provided in the reference answer.",
+        "claims": []
+      }
+    },
+    {
+      "id": "q019",
+      "question": "How much third-party spend was in scope of the P2P audit and how many invoices were tested?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "reference_answer": "EUR 1.12 billion of spend; a sample of 420 invoices was tested.",
+      "retrieved_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.6,
+      "answer": "Based on the context:\n\n* **Third-party spend in scope:** EUR 1.12 billion.\n* **Invoices tested:** A detailed sample of **420 invoices** was tested (with data analytics run across the full population of 61,350 invoices).",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The answer accurately provides the exact third-party spend and invoice testing figures directly supported by the context and reference answer.",
+        "claims": [
+          {
+            "claim": "Third-party spend in scope was EUR 1.12 billion.",
+            "supported": true
+          },
+          {
+            "claim": "A detailed sample of 420 invoices was tested.",
+            "supported": true
+          },
+          {
+            "claim": "Data analytics were run across the full population of 61,350 invoices.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q020",
+      "question": "How many vendor invoices were received in Q3 2024 and what was their total value?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "3,184 invoices with a total value of EUR 268.4 million.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.04,
+      "answer": "In Q3 2024, **3,184** vendor invoices were received, with a total value of **EUR 268.4 million**.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and directly matches the reference answer and is fully supported by the retrieved context.",
+        "claims": [
+          {
+            "claim": "In Q3 2024, 3,184 vendor invoices were received.",
+            "supported": true
+          },
+          {
+            "claim": "The total value of vendor invoices received in Q3 2024 was EUR 268.4 million.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q021",
+      "question": "What is the largest disputed invoice in Q3 2024 and why is it disputed?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "Invoice NS-88213 from Nordhafen Steel AG for EUR 412,500; the price was 6.4 percent above the PO because of an alloy surcharge not in the framework contract.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.11,
+      "answer": "The largest disputed invoice in Q3 2024 is **invoice NS-88213** from **Nordhafen Steel AG** for **EUR 412,500**. \n\nIt is disputed because the invoiced price for stainless steel sheet was 6.4% above the purchase order price due to the vendor applying an alloy surcharge not included in the framework contract.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and fully answers the question with all matching details from the context and reference answer.",
+        "claims": [
+          {
+            "claim": "The largest disputed invoice in Q3 2024 is invoice NS-88213 from Nordhafen Steel AG.",
+            "supported": true
+          },
+          {
+            "claim": "Invoice NS-88213 is for EUR 412,500.",
+            "supported": true
+          },
+          {
+            "claim": "The invoiced price for stainless steel sheet was 6.4% above the purchase order price.",
+            "supported": true
+          },
+          {
+            "claim": "The price discrepancy was due to the vendor applying an alloy surcharge not included in the framework contract.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q022",
+      "question": "What was days payable outstanding at the end of September 2024?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "52 days, up from 49 days at 30 June 2024.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 3.68,
+      "answer": "At the end of September 2024 (30 September 2024), Days Payable Outstanding (DPO) was **52 days**.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer directly and accurately provides the correct DPO of 52 days supported by the context and reference answer.",
+        "claims": [
+          {
+            "claim": "At the end of September 2024 (30 September 2024), Days Payable Outstanding (DPO) was 52 days.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q023",
+      "question": "Which vendor had the highest invoiced value in Q3 2024?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "Nordhafen Steel AG with EUR 21,480,000 invoiced.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.76,
+      "answer": "**Nordhafen Steel AG** had the highest invoiced value in Q3 2024, with a total of **EUR 21,480,000**.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately identifies the top vendor and the exact invoiced amount in full agreement with the context and reference answer.",
+        "claims": [
+          {
+            "claim": "Nordhafen Steel AG had the highest invoiced value in Q3 2024.",
+            "supported": true
+          },
+          {
+            "claim": "Nordhafen Steel AG had a total invoiced value of EUR 21,480,000 in Q3 2024.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q024",
+      "question": "What share of open invoice value was more than 90 days past due at 30 September 2024?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "2 percent, or EUR 1.1 million of the EUR 58.7 million open.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.29,
+      "answer": "At 30 September 2024, invoices more than 90 days past due accounted for **2%** of the open invoice value (EUR 1.1 million).",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer directly and accurately provides the exact percentage and value supported by the context and matching the reference answer.",
+        "claims": [
+          {
+            "claim": "At 30 September 2024, invoices more than 90 days past due accounted for 2% of the open invoice value.",
+            "supported": true
+          },
+          {
+            "claim": "Invoices more than 90 days past due represented EUR 1.1 million.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q025",
+      "question": "How much early payment discount was captured and missed in Q3 2024?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "EUR 1.26 million captured and EUR 0.31 million missed, mainly due to blocked invoices.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 3.69,
+      "answer": "In Q3 2024, Accounts Payable captured **EUR 1.26 million** in early payment discounts and missed discounts worth **EUR 0.31 million**.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately provides the exact amounts of early payment discounts captured and missed in Q3 2024 as stated in the context.",
+        "claims": [
+          {
+            "claim": "In Q3 2024, Accounts Payable captured EUR 1.26 million in early payment discounts.",
+            "supported": true
+          },
+          {
+            "claim": "In Q3 2024, Accounts Payable missed early payment discounts worth EUR 0.31 million.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q026",
+      "question": "What is the status and amount of AP document AP-24Q3-0133?",
+      "category": "factual",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "reference_answer": "It is an OPEN invoice from Voltane Drive Systems for EUR 186,240.00, due 2024-10-17.",
+      "retrieved_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 0.0
+      },
+      "latency_seconds": 4.39,
+      "answer": "Based on the provided context, document AP-24Q3-0133 is not listed, so I do not know its status and amount.",
+      "answer_sources": [
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.25,
+        "correctness": 0.0,
+        "reasoning": "The retrieved context does not contain AP-24Q3-0133, so the system refused to answer, but compared to the reference answer it misses all requested facts.",
+        "claims": []
+      }
+    },
+    {
+      "id": "q027",
+      "question": "What minimum liquidity must Aldermoor keep at all times?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "reference_answer": "EUR 300 million of cash and undrawn committed credit facilities.",
+      "retrieved_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.7,
+      "answer": "Aldermoor must keep a minimum liquidity of **EUR 300 million** at all times, consisting of cash and undrawn committed credit facilities.",
+      "answer_sources": [
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and completely states the minimum liquidity requirement and its components as supported by the context and reference answer.",
+        "claims": [
+          {
+            "claim": "Aldermoor must keep a minimum liquidity of EUR 300 million at all times.",
+            "supported": true
+          },
+          {
+            "claim": "The minimum liquidity consists of cash and undrawn committed credit facilities.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q028",
+      "question": "What hedge ratio applies to forecast FX exposures 0 to 6 months out?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "reference_answer": "60 to 80 percent, approved by the Head of Treasury.",
+      "retrieved_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.09,
+      "answer": "The hedge ratio for forecast FX exposures 0 to 6 months out is **60 to 80 percent**.",
+      "answer_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately states the correct hedge ratio range specified in the policy.",
+        "claims": [
+          {
+            "claim": "The hedge ratio for forecast FX exposures 0 to 6 months out is 60 to 80 percent.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q029",
+      "question": "Which FX instruments are prohibited by the treasury policy?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "reference_answer": "Written (sold) options, exotic options, leveraged products and any speculative transaction.",
+      "retrieved_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.17,
+      "answer": "According to the treasury policy, the prohibited FX instruments and transactions are:\n\n* Written (sold) options\n* Exotic options\n* Leveraged products\n* Any transaction conducted for speculative purposes",
+      "answer_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and fully identifies all prohibited instruments and transactions specified in the retrieved context and matches the reference answer.",
+        "claims": [
+          {
+            "claim": "Written (sold) options are prohibited by the treasury policy.",
+            "supported": true
+          },
+          {
+            "claim": "Exotic options are prohibited by the treasury policy.",
+            "supported": true
+          },
+          {
+            "claim": "Leveraged products are prohibited by the treasury policy.",
+            "supported": true
+          },
+          {
+            "claim": "Any transaction conducted for speculative purposes is prohibited by the treasury policy.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q030",
+      "question": "What is the minimum bank rating and maximum exposure per bank under the treasury policy?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "reference_answer": "At least A- by S&P (or A3 by Moody's), with a maximum exposure of EUR 150 million per bank.",
+      "retrieved_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 3.98,
+      "answer": "Under the policy, the requirements are:\n* **Minimum bank rating:** At least **A-** by S&P (or **A3** by Moody's).\n* **Maximum exposure per bank:** **EUR 150 million** (including deposits and positive derivative market values).",
+      "answer_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and completely provides both the minimum bank rating and maximum exposure limit specified in the treasury policy.",
+        "claims": [
+          {
+            "claim": "Under the policy, the minimum bank rating is at least A- by S&P (or A3 by Moody's).",
+            "supported": true
+          },
+          {
+            "claim": "Under the policy, the maximum exposure per bank is EUR 150 million, which includes deposits and positive derivative market values.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q031",
+      "question": "Who must approve an urgent manual payment above EUR 100,000?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "reference_answer": "The Head of Treasury and the CFO.",
+      "retrieved_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.57,
+      "answer": "An urgent manual payment above EUR 100,000 must be approved by the **Head of Treasury** and the **CFO**.",
+      "answer_sources": [
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer is completely accurate, supported by the context, and perfectly matches the reference answer.",
+        "claims": [
+          {
+            "claim": "An urgent manual payment above EUR 100,000 must be approved by the Head of Treasury and the CFO.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q032",
+      "question": "When did version 3.2 of the treasury policy take effect?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "reference_answer": "1 January 2025 (approved by the Management Board on 9 December 2024).",
+      "retrieved_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.3,
+      "answer": "Version 3.2 of the treasury policy took effect on **1 January 2025**.",
+      "answer_sources": [
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and directly states the effective date as 1 January 2025, fully matching the context and reference answer.",
+        "claims": [
+          {
+            "claim": "Version 3.2 of the treasury policy took effect on 1 January 2025.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q033",
+      "question": "What was customer OTIF in H1 2025 compared with target?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "reference_answer": "91.4 percent against a target of 95 percent.",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.54,
+      "answer": "In H1 2025, customer OTIF was **91.4%**, falling short of the **95%** target.",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately reports the customer OTIF and compares it to the target as stated in the context.",
+        "claims": [
+          {
+            "claim": "In H1 2025, customer OTIF was 91.4%.",
+            "supported": true
+          },
+          {
+            "claim": "The customer OTIF fell short of the 95% target.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q034",
+      "question": "How many days did the Red Sea rerouting add to Asia-Europe transit times?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "reference_answer": "On average 12 days.",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 3.58,
+      "answer": "The Red Sea rerouting added an average of **12 days** to Asia-Europe transit times.",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and directly provides the exact figure of an average 12-day increase, perfectly matching the reference answer and retrieved context.",
+        "claims": [
+          {
+            "claim": "The Red Sea rerouting added an average of 12 days to Asia-Europe transit times.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q035",
+      "question": "What are the safety stock targets for A, B and C items?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "reference_answer": "A-items 4 weeks of demand, B-items 3 weeks and C-items 2 weeks.",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 6.55,
+      "answer": "Based on the provided context, the safety stock targets are:\n\n* **A-items:** 4 weeks of demand\n* **B-items:** 3 weeks of demand\n* **C-items:** 2 weeks of demand",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer directly and accurately provides the exact safety stock targets specified in the context and reference answer.",
+        "claims": [
+          {
+            "claim": "The safety stock target for A-items is 4 weeks of demand.",
+            "supported": true
+          },
+          {
+            "claim": "The safety stock target for B-items is 3 weeks of demand.",
+            "supported": true
+          },
+          {
+            "claim": "The safety stock target for C-items is 2 weeks of demand.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q036",
+      "question": "What was total inventory at 30 June 2025 and how much of it was slow-moving?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "reference_answer": "EUR 418 million, of which EUR 61 million was slow-moving.",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 4.0,
+      "answer": "At 30 June 2025, total inventory was **EUR 418 million**, of which **EUR 61 million** was slow-moving (having had no movement in 180 days).",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and completely answers the question, fully aligning with the retrieved context and reference answer.",
+        "claims": [
+          {
+            "claim": "At 30 June 2025, total inventory was EUR 418 million.",
+            "supported": true
+          },
+          {
+            "claim": "EUR 61 million of the total inventory was slow-moving, having had no movement in 180 days.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q037",
+      "question": "Why did the Suzhou plant miss its OTIF target in H1 2025?",
+      "category": "factual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "reference_answer": "A shortage of control boards from Suzhou Brightline Electronics delayed 46 customer orders in February and March 2025; Suzhou OTIF was 84.7 percent.",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.03,
+      "answer": "The Suzhou plant missed its OTIF target primarily due to a **shortage of control boards** in February and March 2025.",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 0.5,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 0.75,
+        "reasoning": "The answer correctly identifies the primary cause and timing of the OTIF shortfall, but omits specific details such as the supplier name and number of delayed orders.",
+        "claims": [
+          {
+            "claim": "The Suzhou plant missed its OTIF target primarily due to a shortage of control boards in February and March 2025.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q038",
+      "question": "What payment terms do low-risk vendors get under the procurement policy?",
+      "category": "factual",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_procurement_policy.pdf"
+      ],
+      "reference_answer": "Vendors with a credit score of 75 or higher are low risk and get standard Net-45 payment terms.",
+      "retrieved_sources": [
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.92,
+      "answer": "Under the procurement policy, low-risk vendors (those with a credit score of 75 or higher) receive standard **Net-45** payment terms.",
+      "answer_sources": [
+        "aldermoor_internal_audit_p2p_2024.pdf",
+        "aldermoor_procurement_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately provides the exact payment terms and qualifying criteria for low-risk vendors specified in the policy.",
+        "claims": [
+          {
+            "claim": "Under the procurement policy, low-risk vendors are defined as those with a credit score of 75 or higher.",
+            "supported": true
+          },
+          {
+            "claim": "Low-risk vendors receive standard Net-45 payment terms under the procurement policy.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q039",
+      "question": "What was Aldermoor's total revenue in FY2024?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_annual_report_fy2024.pdf"
+      ],
+      "reference_answer": "EUR 2.84 billion, up 8.8 percent from EUR 2.61 billion in FY2023.",
+      "retrieved_sources": [
+        "aldermoor_annual_report_fy2024.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_procurement_policy.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 12.15,
+      "answer": "Aldermoor's total revenue in FY2024 was EUR 2.84 billion.",
+      "answer_sources": [
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_annual_report_fy2024.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The answer directly and accurately provides the exact FY2024 total revenue requested from the context.",
+        "claims": [
+          {
+            "claim": "Aldermoor's total revenue in FY2024 was EUR 2.84 billion.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q040",
+      "question": "Over how many years is filling line equipment depreciated?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_accounting_policy_ifrs.pdf"
+      ],
+      "reference_answer": "10 years on a straight-line basis.",
+      "retrieved_sources": [
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_annual_report_fy2024.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "evidence@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 5.05,
+      "answer": "Filling line equipment is depreciated over **10 years** (on a straight-line basis).",
+      "answer_sources": [
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_annual_report_fy2024.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer is completely accurate, directly addressing the question and matching both the retrieved context and the reference answer.",
+        "claims": [
+          {
+            "claim": "Filling line equipment is depreciated over 10 years.",
+            "supported": true
+          },
+          {
+            "claim": "Filling line equipment is depreciated on a straight-line basis.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q041",
+      "question": "Voltane's PLC control unit VDS-PLC-107 is imported from Japan. What is its contract unit price and what customs duty rate applies?",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "eu_tariff_schedule_excerpt.pdf"
+      ],
+      "reference_answer": "The unit price is EUR 3,180.00 and PLC control units from Japan (heading 8537 10) carry a 2.2 percent customs duty.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "eu_tariff_schedule_excerpt.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "evidence@1": 0.5,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 3.68,
+      "answer": "Based on the provided documents:\n\n* **Contract Unit Price:** 3,180.00\n* **Customs Duty Rate:** 2.2% of the customs value (under tariff heading 8537 10 for programmable controllers and PLC control units imported from Japan into the EU).",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "eu_tariff_schedule_excerpt.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately provides both the unit price and customs duty rate as found in the retrieved context and matching the reference answer.",
+        "claims": [
+          {
+            "claim": "The contract unit price for VDS-PLC-107 is 3,180.00.",
+            "supported": true
+          },
+          {
+            "claim": "The customs duty rate is 2.2% of the customs value under tariff heading 8537 10 for programmable controllers and PLC control units imported from Japan into the EU.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q042",
+      "question": "Shenzhen Ironleaf Hardware's credit score fell to 47. What does the procurement policy require for such a vendor?",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_procurement_policy.pdf"
+      ],
+      "reference_answer": "A score below 50 is high risk: full prepayment plus a bank guarantee is required, or the vendor must be rejected.",
+      "retrieved_sources": [
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_internal_audit_p2p_2024.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "evidence@1": 0.5,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "evidence@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 6.37,
+      "answer": "Under the procurement policy, vendors scoring below 50 are classified as high risk and require **full prepayment plus a bank guarantee**, or they must be rejected.",
+      "answer_sources": [
+        "aldermoor_procurement_policy.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer accurately and fully conveys the procurement policy requirements for vendors with a credit score below 50, perfectly matching the context and reference answer.",
+        "claims": [
+          {
+            "claim": "Under the procurement policy, vendors scoring below 50 are classified as high risk.",
+            "supported": true
+          },
+          {
+            "claim": "Vendors scoring below 50 require full prepayment plus a bank guarantee, or they must be rejected.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q043",
+      "question": "Was Voltane's H1 2025 supplier OTIF above the minimum acceptable level in its supply agreement?",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "reference_answer": "No. Voltane's OTIF was 88.2 percent, below the contract minimum of 92 percent (target 97 percent).",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "retrieval": {
+        "reciprocal_rank": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "evidence@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 0.5,
+        "evidence@3": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "evidence@5": 1.0
+      },
+      "latency_seconds": 8.25,
+      "answer": "**No.** Voltane Drive Systems recorded an H1 2025 OTIF of **88.2%**, which is below the minimum acceptable threshold of **92%** (the report notes that 92% is the standard minimum acceptable OTIF unless a contract states otherwise, and no alternative contractual target is mentioned).",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "refused": false,
+      "keyword_recall": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system answer correctly answers the question with the exact figures from the text, fully aligning with the reference answer.",
+        "claims": [
+          {
+            "claim": "Voltane Drive Systems recorded an H1 2025 OTIF of 88.2%.",
+            "supported": true
+          },
+          {
+            "claim": "The standard minimum acceptable OTIF is 92% unless a contract states otherwise.",
+            "supported": true
+          },
+          {
+            "claim": "Voltane's H1 2025 OTIF of 88.2% was below the minimum acceptable threshold of 92%.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q044",
+      "question": "What was Aldermoor's net profit after tax in FY2024?",
+      "category": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "The documents do not contain this information.",
+      "retrieved_sources": [
+        "aldermoor_annual_report_fy2024.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf",
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_procurement_policy.pdf"
+      ],
+      "latency_seconds": 4.65,
+      "answer": "Based on the provided context, I don't know. The documents mention revenue, EBITDA, and cost of goods sold (COGS) for FY2024, but do not provide the net profit after tax.",
+      "answer_sources": [
+        "aldermoor_accounting_policy_ifrs.pdf",
+        "aldermoor_annual_report_fy2024.pdf",
+        "aldermoor_treasury_fx_risk_policy.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": null,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system correctly identified that the context lacks information on net profit after tax and appropriately declined to answer.",
+        "claims": [
+          {
+            "claim": "The documents mention revenue, EBITDA, and cost of goods sold (COGS) for FY2024.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q045",
+      "question": "Who is the CEO of Voltane Drive Systems?",
+      "category": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "The documents do not contain this information.",
+      "retrieved_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_master_supply_agreement_voltane.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf"
+      ],
+      "latency_seconds": 3.71,
+      "answer": "Based on the provided context, the CEO of Voltane Drive Systems is not mentioned. The document only identifies Hiroshi Tanabe as the Managing Director, Europe.",
+      "answer_sources": [
+        "aldermoor_master_supply_agreement_voltane.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": null,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The system correctly states that the information is not provided in the context, accurately noting the only executive role mentioned for Voltane Drive Systems.",
+        "claims": [
+          {
+            "claim": "Hiroshi Tanabe is identified as the Managing Director, Europe for Voltane Drive Systems.",
+            "supported": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "q046",
+      "question": "Who won the football World Cup in 2022?",
+      "category": "unanswerable",
+      "difficulty": "easy",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "The documents do not contain this information.",
+      "retrieved_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf",
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "latency_seconds": 5.16,
+      "answer": "Based on the provided context, I don't know the answer.",
+      "answer_sources": [
+        "aldermoor_supply_chain_performance_h1_2025.pdf",
+        "aldermoor_vendor_invoice_register_q3_2024.pdf"
+      ],
+      "refused": true,
+      "keyword_recall": null,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "correctness": 1.0,
+        "reasoning": "The context does not contain the information to answer the question, so the system appropriately stated that it does not know.",
+        "claims": []
+      }
+    }
+  ]
+}

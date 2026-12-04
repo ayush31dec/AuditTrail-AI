@@ -6,8 +6,8 @@ COPY frontend/package.json frontend/package-lock.json* ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
 COPY frontend/ ./
-RUN npm run build
 
+RUN npm run build
 
 FROM python:3.12-slim AS backend-builder
 WORKDIR /app
@@ -29,7 +29,7 @@ COPY backend/ ./backend/
 
 # Copy environment variables and credentials (Uncomment during local development)
 # COPY .env ./
-# COPY credentials/ ./credentials/
+# COPY GCP_CREDENTIALS_JSON.json ./credentials/GCP_CREDENTIALS_JSON.json
 
 # Copy built frontend static files from the frontend-builder stage
 COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist

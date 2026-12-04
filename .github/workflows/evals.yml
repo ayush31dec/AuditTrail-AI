@@ -1,0 +1,90 @@
+name: RAG Evaluation
+
+# Quality gate for the RAG pipeline. Runs on pull requests that touch retrieval code,
+# the evaluation itself or the sample documents, and can be started by hand.
+#
+#   Step 1 (always, no secrets):   dataset validation, grounding check, metric unit tests
+#   Step 2 (only with the secret): full evaluation against Gemini; fails the job if any
+#                                  score drops below evals/thresholds.json
+#
+# If the GOOGLE_API_KEY repository secret is missing (forks, first setup), step 2 is skipped
+# with a notice instead of failing, so the workflow is always safe to run.
+
+on:
+  pull_request:
+    paths:
+      - "backend/rag/**"
+      - "backend/config/**"
+      - "evals/**"
+      - "sample_docs/**"
+      - ".github/workflows/evals.yml"
+  workflow_dispatch:
+    inputs:
+      retriever:
+        description: "Retrieval strategy to evaluate"
+        type: choice
+        options: [similarity, multiquery, contextual]
+        default: similarity
+      limit:
+        description: "Only evaluate the first N questions (0 = all)"
+        default: "0"
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Evaluate RAG quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      APP_MODE: local
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Offline checks (dataset, grounding, metric tests)
+        run: |
+          uv run pytest evals/tests -q
+          uv run python evals/run_eval.py --offline
+
+      - name: Full evaluation with quality gate
+        if: env.GOOGLE_API_KEY != ''
+        env:
+          # Passed as environment variables, not pasted into the script, so input text cannot inject commands
+          RETRIEVER: ${{ inputs.retriever || 'similarity' }}
+          LIMIT: ${{ inputs.limit || '0' }}
+        run: uv run python evals/run_eval.py --retriever "$RETRIEVER" --limit "$LIMIT" --sleep 1
+
+      - name: Note when the full evaluation is skipped
+        if: env.GOOGLE_API_KEY == ''
+        run: echo "::notice::GOOGLE_API_KEY secret not set - only the offline checks ran."
+
+      - name: Add report to the job summary
+        if: always()
+        run: |
+          latest=$(ls -t evals/results/*.md 2>/dev/null | head -1)
+          if [ -n "$latest" ]; then cat "$latest" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/eval_*
+          if-no-files-found: ignore
