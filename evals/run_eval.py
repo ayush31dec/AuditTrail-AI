@@ -41,9 +41,9 @@ for path in (REPO_ROOT, BACKEND_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from evals.dataset import DEFAULT_DATASET, GoldenExample, load_dataset  # noqa: E402
-from evals.grounding import SAMPLE_DOCS, check_grounding  # noqa: E402
-from evals.metrics import (  # noqa: E402
+from evals.dataset import DEFAULT_DATASET, GoldenExample, load_dataset 
+from evals.grounding import SAMPLE_DOCS, check_grounding 
+from evals.metrics import ( 
     evidence_at_k,
     hit_at_k,
     is_refusal,
@@ -51,7 +51,7 @@ from evals.metrics import (  # noqa: E402
     recall_at_k,
     reciprocal_rank,
 )
-from evals.report import check_thresholds, save_report, summarise  # noqa: E402
+from evals.report import check_thresholds, save_report, summarise 
 
 THRESHOLDS_FILE = REPO_ROOT / "evals" / "thresholds.json"
 

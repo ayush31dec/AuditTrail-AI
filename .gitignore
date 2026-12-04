@@ -238,3 +238,10 @@ try_*.ipynb
 # keys
 *-*-key.json
 GCP_CREDENTIALS_JSON.json
+.claude/
+
+# Run artifacts
+logs/
+backend/logs/
+frontend/test-results/
+frontend/playwright-report/
