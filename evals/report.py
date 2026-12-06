@@ -73,7 +73,7 @@ def _fmt(value) -> str:
 def to_markdown(report: dict) -> str:
     s, cfg = report["summary"], report["config"]
     lines = [
-        f"# Meridian-AI evaluation - {report['timestamp']}",
+        f"# AuditTrail-AI evaluation - {report['timestamp']}",
         "",
         f"Retriever: `{cfg['retriever']}` | LLM: `{cfg['llm_model']}` | Judge: `{cfg['judge_model']}` | "
         f"Questions: {s['questions']} ({s['answerable']} answerable) | Errors: {s['errors']}",

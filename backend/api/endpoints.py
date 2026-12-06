@@ -25,7 +25,7 @@ from fastapi.concurrency import run_in_threadpool
 from agent.agents import ProcurementSupervisor
 from api.schemas import AuditRequest, AuditResponse, QueryRequest, QueryResponse
 from config.settings import settings
-from exceptions import MeridianError
+from exceptions import AuditTrailError
 from logger import GLOBAL_LOGGER as log
 from rag import document_store
 from rag.data_ingestion import ingest_pdf, ingest_stored_pdfs
@@ -110,7 +110,7 @@ def run_audit(payload: AuditRequest):
     """Run the full multi-agent procurement audit and return all phase results."""
     try:
         return AuditResponse(**get_supervisor().run_audit(payload.request_text))
-    except MeridianError:
+    except AuditTrailError:
         raise  # handled in api/main.py
     except Exception as e:
         log.exception("Audit failed")
@@ -126,7 +126,7 @@ def rag_query(payload: QueryRequest):
     """Ask a question; the answer comes only from the indexed documents."""
     try:
         return QueryResponse(answer=ask_question(payload.query, payload.retriever_type))
-    except MeridianError:
+    except AuditTrailError:
         raise
     except Exception as e:
         log.exception("RAG query failed")
@@ -171,7 +171,7 @@ async def upload_documents(files: list[UploadFile] = File(...)):
 
             log.info("Successfully ingested chunks", filename=filename, **summary)
             results.append({"filename": filename, "status": "ingested", **summary})
-    except MeridianError:
+    except AuditTrailError:
         raise
     except Exception as e:
         log.exception("Upload failed")
@@ -196,7 +196,7 @@ def trigger_store_ingestion():
     try:
         totals = ingest_stored_pdfs()
         return {"status": f"Ingestion complete ({settings.app_mode} mode)", **totals}
-    except MeridianError:
+    except AuditTrailError:
         raise
     except Exception as e:
         log.exception("Stored-document ingestion failed")

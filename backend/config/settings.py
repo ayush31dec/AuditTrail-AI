@@ -3,8 +3,8 @@
 THE LOCAL <-> CLOUD TOGGLE
 --------------------------
     APP_MODE=local   (default)  Runs on your laptop with ONLY a Gemini API key.
-                                Vectors  -> Chroma, saved in ./.meridian/chroma
-                                Files    -> ./.meridian/uploads
+                                Vectors  -> Chroma, saved in ./.audittrail/chroma
+                                Files    -> ./.audittrail/uploads
                                 Embeddings -> Gemini API (API key)
                                 No Google Cloud project, bucket or service account needed.
 
@@ -29,7 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     # --- App ---
-    app_name: str = "Meridian AI - Procurement Intelligence"
+    app_name: str = "AuditTrail AI - Procurement Intelligence"
     app_env: str = Field("local", validation_alias="ENVIRONMENT")
     app_version: str = "1.1.0"
 
@@ -50,8 +50,8 @@ class Settings(BaseSettings):
     embedding_dimensions: int = 768
 
     # --- Local mode storage ---
-    local_data_dir: str = Field(str(PROJECT_ROOT / ".meridian"), validation_alias="LOCAL_DATA_DIR")
-    chroma_collection: str = Field("meridian_docs", validation_alias="CHROMA_COLLECTION")
+    local_data_dir: str = Field(str(PROJECT_ROOT / ".audittrail"), validation_alias="LOCAL_DATA_DIR")
+    chroma_collection: str = Field("audittrail_docs", validation_alias="CHROMA_COLLECTION")
 
     # --- Cloud mode (GCP) ---
     GCP_PROJECT: str = Field("", validation_alias="GCP_PROJECT_ID")

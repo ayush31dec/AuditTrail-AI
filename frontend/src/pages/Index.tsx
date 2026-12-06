@@ -31,7 +31,7 @@ const Index = () => {
             </div>
             <div>
               <h1 className="text-sm font-bold font-heading text-foreground tracking-tight leading-tight">
-                Meridian AI
+                AuditTrail AI
               </h1>
               <p className="text-[10px] text-muted-foreground leading-tight">
                 Procurement Intelligence

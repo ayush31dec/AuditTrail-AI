@@ -23,7 +23,7 @@ credentials/
 README.md
 logs/
 *.log
-.meridian/
+.audittrail/
 
 # Node (frontend build happens inside Docker)
 frontend/node_modules/
