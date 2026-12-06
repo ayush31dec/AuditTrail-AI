@@ -7,7 +7,7 @@ __pycache__/
 *.so
 
 # Distribution / packaging
-.meridian/
+.audittrail/
 node_modules/
 .Python
 build/
@@ -245,3 +245,6 @@ logs/
 backend/logs/
 frontend/test-results/
 frontend/playwright-report/
+
+# Local references
+commands*

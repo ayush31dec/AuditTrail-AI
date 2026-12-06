@@ -1,4 +1,4 @@
-# Meridian-AI: Grounded Document Q&A and Multi-Agent Procurement Audit
+# AuditTrail-AI: Grounded Document Q&A and Multi-Agent Procurement Audit
 
 A full-stack GenAI application for a fictional manufacturer (*Aldermoor Industries*) that combines two production-style workflows on Google Gemini:
 
@@ -49,13 +49,13 @@ The project goes beyond a demo: one `APP_MODE` switch runs it on a laptop (Chrom
 Prerequisites: Python 3.12, Node.js 20+, Git, and a Gemini API key from [AI Studio](https://aistudio.google.com/apikey). Docker is optional. Cloud mode also needs a GCP project with billing enabled.
 
 ```bash
-git clone https://github.com/ayush31dec/Meridian-AI.git
-cd Meridian-AI
+git clone https://github.com/ayush31dec/AuditTrail-AI.git
+cd AuditTrail-AI
 ```
 
 ### Local mode (`APP_MODE=local`)
 
-No GCP project is needed. Vectors are stored in `.meridian/chroma` and uploads in `.meridian/uploads`.
+No GCP project is needed. Vectors are stored in `.audittrail/chroma` and uploads in `.audittrail/uploads`.
 
 ```bash
 # 1. Dependencies (uv, or pip as an alternative)
@@ -74,8 +74,8 @@ cd frontend && npm install && npm run dev
 **Docker** (serves the built frontend and API on one port):
 
 ```bash
-docker build -t meridian-ai .
-docker run -p 8080:8080 --env-file .env -v "$(pwd)/.meridian:/app/.meridian" meridian-ai
+docker build -t audittrail-ai .
+docker run -p 8080:8080 --env-file .env -v "$(pwd)/.audittrail:/app/.audittrail" audittrail-ai
 # open http://localhost:8080
 ```
 
@@ -87,7 +87,7 @@ The image does not contain `.env`; settings are passed at run time. The `-v` mou
 |---|---|---|
 | Embeddings | `gemini-embedding-001` (Gemini API) | `text-embedding-005` (Vertex AI) |
 | Vector store | Chroma on disk | Vertex AI Vector Search |
-| Uploaded PDFs | `.meridian/uploads/` | Cloud Storage bucket |
+| Uploaded PDFs | `.audittrail/uploads/` | Cloud Storage bucket |
 | Logs | `logs/` | `logs/` plus flush to the bucket on shutdown |
 | API key source | `.env` | Secret Manager |
 
@@ -168,7 +168,7 @@ cd frontend && npm run lint && npm test      # frontend checks
 ## Project Structure
 
 ```
-Meridian-AI/
+AuditTrail-AI/
 ├── backend/
 │   ├── api/            main.py (FastAPI app, serves frontend/dist), endpoints.py, schemas.py
 │   ├── agent/          agents.py (ProcurementSupervisor), tools.py, prompts.py, middleware.py

@@ -1,4 +1,4 @@
-"""Run the Meridian-AI RAG evaluation on the golden dataset.
+"""Run the AuditTrail-AI RAG evaluation on the golden dataset.
 
     golden_dataset.jsonl -> index sample_docs/ -> for each question:
         1. retrieval  : vector search top-k            -> hit@k, recall@k, evidence@k, MRR
@@ -13,7 +13,7 @@ Run from the repo root:
     uv run python evals/run_eval.py --retriever multiquery
     uv run python evals/run_eval.py --offline             # no API calls: validate + grounding check only
 
-The evaluation uses its OWN Chroma index in .meridian/eval/ (APP_MODE is forced to local),
+The evaluation uses its OWN Chroma index in .audittrail/eval/ (APP_MODE is forced to local),
 so it never touches the documents you uploaded through the app.
 Without GOOGLE_API_KEY the script falls back to --offline and exits 0, which keeps CI green on forks.
 """
@@ -31,12 +31,12 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BACKEND_DIR = REPO_ROOT / "backend"
-EVAL_DATA_DIR = REPO_ROOT / ".meridian" / "eval"  # .meridian/ is already git-ignored
+EVAL_DATA_DIR = REPO_ROOT / ".audittrail" / "eval"  # .audittrail/ is already git-ignored
 
 # These must be set BEFORE the backend's settings module is imported.
 os.environ["APP_MODE"] = "local"
 os.environ["LOCAL_DATA_DIR"] = str(EVAL_DATA_DIR)
-os.environ["CHROMA_COLLECTION"] = "meridian_eval"
+os.environ["CHROMA_COLLECTION"] = "audittrail_eval"
 for path in (REPO_ROOT, BACKEND_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
@@ -57,7 +57,7 @@ THRESHOLDS_FILE = REPO_ROOT / "evals" / "thresholds.json"
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate Meridian-AI retrieval and answers on the golden dataset.")
+    parser = argparse.ArgumentParser(description="Evaluate AuditTrail-AI retrieval and answers on the golden dataset.")
     parser.add_argument("--dataset", default=str(DEFAULT_DATASET), help="Path to the golden JSONL file")
     parser.add_argument("--retriever", default="similarity", choices=["similarity", "multiquery", "contextual"],
                         help="Retrieval strategy used to generate answers (same as the app's options)")
@@ -108,7 +108,7 @@ def ensure_index(rebuild: bool) -> None:
     manifest = EVAL_DATA_DIR / "index_manifest.json"
     fingerprint = _index_fingerprint()
     if not rebuild and manifest.exists() and json.loads(manifest.read_text()) == fingerprint:
-        print("Index is up to date (.meridian/eval).")
+        print("Index is up to date (.audittrail/eval).")
         return
 
     print("Building evaluation index from sample_docs/ ...")

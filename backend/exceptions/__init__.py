@@ -5,13 +5,13 @@
 """
 
 
-class MeridianError(Exception):
+class AuditTrailError(Exception):
     """Base class for every error this app raises on purpose."""
 
 
-class ConfigurationError(MeridianError):
+class ConfigurationError(AuditTrailError):
     """A required setting is missing or the selected APP_MODE cannot start."""
 
 
-class IngestionError(MeridianError):
+class IngestionError(AuditTrailError):
     """A document could not be loaded, chunked or indexed."""
